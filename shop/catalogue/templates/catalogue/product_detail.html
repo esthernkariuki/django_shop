@@ -2,26 +2,39 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ product.name }}</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
-    <title>Document</title>
-
 </head>
 
-<body class="max-w-md mx-auto bg-gray-200 mt-10 p-6 rounded shadow-md">
-    <h3 class="text-3xl font-bold mb-2">{{product.name}}</h3>
-    <img src="{{product.image}}" alt="{{product.name}}" class="w-64 h-64 object-cover mb-4">
-    <p><span class="font-bold">Description: </span>{{product.description}}</p>
-    <p><span class="font-bold">Price: </span>{{product.price}}</p>
-    <p><span class="font-bold">Stock: </span>{{product.stock}}</p>
-    <p><span class="font-bold">Category: </span>{{product.category.name}}</p>
-    <form action="{%url 'add_to_cart' product.id%}" method="post">
-        {% csrf_token %}
-        <button type="submit" class="bg-blue-900 text-white px-5 py-2 rounded hover:bg-blue-700 transition">Add to
-            cart</button>
-    </form>
-    
+<body class="bg-gradient-to-br from-indigo-100 to-blue-200 min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 flex flex-col items-center">
+
+        <h3 class="text-4xl font-extrabold mb-4 text-center text-indigo-900 tracking-tight">{{ product.name }}</h3>
+
+        <img src="{{ product.image }}" alt="{{ product.name }}"
+            class="w-64 h-64 object-cover rounded-xl shadow-md mb-6 border border-indigo-300" />
+
+        <div class="w-full space-y-3 text-gray-700 text-lg">
+
+            <p><span class="font-semibold text-indigo-700">Description:</span> {{ product.description }}</p>
+            <p><span class="font-semibold text-indigo-700">Price:</span> Ksh {{ product.price }}</p>
+            <p><span class="font-semibold text-indigo-700">Stock:</span> {{ product.stock }}</p>
+            <p><span class="font-semibold text-indigo-700">Category:</span> {{ product.category.name }}</p>
+
+        </div>
+
+        <form action="{% url 'add_to_cart' product.id %}" method="post" class="mt-8 w-full">
+            {% csrf_token %}
+            <button type="submit"
+                class="w-full bg-indigo-700 hover:bg-indigo-600 text-white font-bold py-3 rounded-xl transition transform hover:scale-[1.03] active:scale-95 shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-300">
+                Add to Cart
+            </button>
+        </form>
+
+    </div>
 
 </body>
 

@@ -17,6 +17,6 @@ class Product(models.Model):
     stock = models.IntegerField()
     price = models.DecimalField(decimal_places=2, max_digits=6)
     description = models.TextField()
-    image = models.URLField(null=True, blank=True, max_length=500)
+    image = models.URLField(null=True, blank=True, max_length=5000)
     def __str__(self):
         return self.name        
